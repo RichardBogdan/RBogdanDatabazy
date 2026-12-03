@@ -1,9 +1,9 @@
 SELECT
     d.order_date,
     sd.day_id,
-    EXTRACT(WEEK FROM d.order_date)::INT,
+    EXTRACT(WEEK FROM d.order_date)::INT AS week,
     sm.month_id,
-    EXTRACT(YEAR FROM d.order_date)::INT,
+    EXTRACT(YEAR FROM d.order_date)::INT AS year,
     sq.quarter_id
 FROM (SELECT DISTINCT order_date FROM {{ref('stg_orders')}}) d
 JOIN {{ref('sdim_day')}}     sd ON sd.day     = EXTRACT(DAY FROM d.order_date)::INT
