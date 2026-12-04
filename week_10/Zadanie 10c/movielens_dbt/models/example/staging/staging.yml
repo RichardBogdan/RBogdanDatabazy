@@ -23,14 +23,13 @@ models:
                 to: ref('stg_movies')
                 field: movie_id
 
-
       - name: genre_id
-      - data_tests:
-        - not_null
-        - relationships:
-          arguments:
-            to: ref('stg_genres')
-            field: genre_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_genres')
+                field: genre_id
 
   - name: stg_genres
     columns:
@@ -47,8 +46,8 @@ models:
           - not_null
       
       - name: title
-      - data_tests:
-        - not_null
+        data_tests:
+          - not_null
 
   - name: stg_occupations
     columns:
@@ -85,7 +84,7 @@ models:
           - relationships:
               arguments:
                 to: ref('stg_age_group')
-                field: age_group
+                field: age_group_id
 
   - name: stg_ratings
     columns:
@@ -98,17 +97,17 @@ models:
         data_tests:
           - not_null
           - relationships:
-            arguments:
-              to: ref('stg_users')
-              field: user_id
+              arguments:
+                to: ref('stg_users')
+                field: user_id
           
       - name: movie_id
         data_tests:
           - not_null
           - relationships:
-            arguments:
-              to: ref('stg_movies')
-              field: movie_id
+              arguments:
+                to: ref('stg_movies')
+                field: movie_id
 
       - name: rating
         data_tests:
@@ -121,5 +120,3 @@ models:
       - name: rated_at
         data_tests:
           - not_null
-          
-      
