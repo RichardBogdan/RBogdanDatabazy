@@ -77,7 +77,7 @@ bronze.age_group,
 bronze.genres,
 bronze.genres_movies;
 
-\COPY bronze.ratings (id, movie_id, user_id, rating, rated_at) FROM 'data/ratings.csv' WITH (FORMAT CSV, HEADER TRUE)
+\COPY bronze.ratings (id, user_id, movie_id, rating, rated_at) FROM 'data/ratings.csv' WITH (FORMAT CSV, HEADER TRUE)
 \COPY bronze.users (id, age, gender, ocupation_id, zip_code) FROM 'data/users.csv' WITH (FORMAT CSV, HEADER TRUE)
 \COPY bronze.movies (id, title, release_year) FROM 'data/movies.csv' WITH (FORMAT CSV, HEADER TRUE)
 \COPY bronze.occupations (id, name) FROM 'data/occupations.csv' WITH (FORMAT CSV, HEADER TRUE)

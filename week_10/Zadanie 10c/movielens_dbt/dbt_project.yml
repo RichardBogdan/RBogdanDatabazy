@@ -5,7 +5,7 @@ profile: 'movielens_dbt'
 
 model-paths: ["models"]
 analysis-paths: ["analyses"]
-test-paths: ["tests"]
+test-paths: ["testing"]
 seed-paths: ["seeds"]
 macro-paths: ["macros"]
 snapshot-paths: ["snapshots"]
@@ -28,4 +28,5 @@ models:
     reporting:
       +materialized: view
       +schema: reporting
+
       

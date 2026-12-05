@@ -6,7 +6,7 @@ models:
           - unique
           - not_null
 
-  - name: dim_movie         #TOOT NENI
+  - name: dim_movie         
     columns:
       - name: movie_id
         data_tests:
@@ -20,12 +20,13 @@ models:
           - unique
           - not_null
 
-  - name: dim_user         #TOTO NENI
+  - name: dim_user         
     columns:
       - name: user_id
         data_tests:
           - unique
           - not_null
+
 
   - name: fact_rating
     columns:

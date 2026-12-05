@@ -1,5 +1,5 @@
 SELECT
-    ROW_NUMBER() OVER (ORDER BY rated_time)::INT AS time_id,
+    TO_CHAR(rated_time, 'HH24MISS')::INT AS time_id,
     rated_time,
     EXTRACT(HOUR   FROM rated_time)::INT         AS hour,
     EXTRACT(MINUTE FROM rated_time)::INT         AS minute,

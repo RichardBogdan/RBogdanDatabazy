@@ -6,7 +6,7 @@ SELECT
     COALESCE(o.occupation_name, 'unknown')  AS occupation_name
 FROM {{ ref('stg_users') }} u
 LEFT JOIN {{ ref('stg_age_group') }} a
-    ON a.age_group_id = u.age
+    ON a.age_group_id = u.age           --tu zmena z age na user_id
 LEFT JOIN {{ ref('stg_occupations') }} o
     ON o.occupation_id = u.occupation_id
 ORDER BY u.user_id
